@@ -106,7 +106,7 @@ points and Online Recovery SR by 22.0 points, while reducing excess distance by
 support the execution-time contribution: current-time propagation and time-valid
 evidence rounds let the agent recover after a target moves, while candidate
 reopening turns revisits into useful actions rather than permanent exclusions.
-\Cref{tab:temporal-controls-main} isolates these effects under matched controls.
+\Cref{tab:temporal-mechanisms} isolates these effects under matched controls.
 
 \begin{wraptable}[7]{r}{0.63\linewidth}
 \vspace{-0.7\baselineskip}
@@ -254,33 +254,12 @@ are in \appref{app:experimental-results}.
 \paragraph{Isolating the dynamic closed loop.}
 On matched N4 episodes, the full method improves Online Recovery SR by
 20.4 percentage points over Current-State Selection and 20.0 points over
-Markov Propagation (\cref{tab:temporal-controls-main}). The first comparison
+Markov Propagation (\cref{tab:temporal-mechanisms}). The first comparison
 supports ranking destinations by the target's predicted state at arrival.
 The second suggests that learned transitions help redirect search after
 the target moves. Disabling reopening lowers Dynamic SR by 12.5 points,
 supporting the value of rechecking a location after an earlier negative
 observation becomes stale.
-
-\begin{table}[H]
-\caption{Controlled N4 temporal ablation (five-seed means, SR in \%).}
-\label{tab:temporal-controls-main}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-\textbf{Variant} & \textbf{First-Insp. SR $\uparrow$} &
-\textbf{Dynamic SR $\uparrow$} & \textbf{Online Recovery SR $\uparrow$} &
-\textbf{Excess dist. (m) $\downarrow$}\\
-\midrule
-Current-State Selection & 33.2 & 52.3 & 38.4 & 14.42\\
-Markov Propagation & 33.5 & 59.8 & 38.8 & 17.98\\
-No Reopening & 32.6 & 53.3 & 43.4 & 17.62\\
-\rowcolor{tblours}\textbf{Full \evolvingworldnav{}} &
-\textbf{41.8} & \textbf{65.8} & \textbf{58.8} & \textbf{8.52}\\
-\bottomrule
-\end{tabular}
-\end{table}
 
 Arrival-time selection improves Dynamic SR in every populated ETA bin and
 yields the largest recovery gain above 60\,s (\cref{tab:eta-mechanisms}).
@@ -300,25 +279,3 @@ The results suggest that learned temporal patterns transfer across households
 and can inform where the agent inspects first. The split and evaluation
 protocol are in
 \appref{app:experimental-setup,app:unseen-households}.
-
-\begin{table}[H]
-\caption{Current-state prediction on unseen households.}
-\label{tab:household-disjoint}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{8pt}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-\textbf{Method} & \textbf{Top-1 $\uparrow$} & \textbf{MRR $\uparrow$} &
-\textbf{NLL $\downarrow$} & \textbf{ECE $\downarrow$}\\
-\midrule
-Last Seen & 0.3658 & \textbf{0.5592} & 2.9686 & 0.5716\\
-Time Frequency & 0.1642 & 0.4114 & 2.2802 & 0.1505\\
-Markov & 0.3531 & 0.5396 & 5.4903 & 0.5241\\
-PredictiveGraphs & 0.2543 & 0.4867 & 7.0665 & 0.2662\\
-Direct Transformer & 0.2167 & 0.4532 & 1.7452 & \textbf{0.0142}\\
-\rowcolor{tblours}\textbf{\evolvingworldnav{}} &
-\textbf{0.3784} & 0.5567 & \textbf{1.6473} & 0.0159\\
-\bottomrule
-\end{tabular}
-\end{table}

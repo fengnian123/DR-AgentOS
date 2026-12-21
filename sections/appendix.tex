@@ -481,6 +481,28 @@ metrics; deterministic baselines are evaluated once. All methods use identical
 clipping and renormalization before NLL and ECE computation, so zero-probability
 events in one-hot baselines follow the same numerical convention.
 
+\begin{table}[H]
+\caption{Current-state prediction on unseen households.}
+\label{tab:household-disjoint}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Top-1 $\uparrow$} & \textbf{MRR $\uparrow$} &
+\textbf{NLL $\downarrow$} & \textbf{ECE $\downarrow$}\\
+\midrule
+Last Seen & 0.3658 & \textbf{0.5592} & 2.9686 & 0.5716\\
+Time Frequency & 0.1642 & 0.4114 & 2.2802 & 0.1505\\
+Markov & 0.3531 & 0.5396 & 5.4903 & 0.5241\\
+PredictiveGraphs & 0.2543 & 0.4867 & 7.0665 & 0.2662\\
+Direct Transformer & 0.2167 & 0.4532 & 1.7452 & \textbf{0.0142}\\
+\rowcolor{tblours}\textbf{\evolvingworldnav{}} &
+\textbf{0.3784} & 0.5567 & \textbf{1.6473} & 0.0159\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \evolvingworldnav{} achieves the highest Top-1 accuracy and lowest NLL on
 unseen households. Its MRR (0.5567) is slightly below Last Seen (0.5592),
 and its ECE (0.0159) is close to the Direct Transformer (0.0142). This
@@ -822,25 +844,6 @@ search shortcut.
 how performance changes with temporal staleness, inspection budget, and hidden
 mobility type. These episode-level diagnostics are not inferred from aggregate
 success rates.
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.91\textwidth]{figures/behavior_shift_trace_grounding.pdf}
-\caption{Recovery under behavior shift and temporal grounding to held-out traces.}
-\label{fig:behavior-shift-grounding}
-\end{figure*}
-
-\paragraph{Behavior-shift and trace-grounding diagnostic.}
-\Cref{fig:behavior-shift-grounding} tests whether the learned regularities are
-limited to the nominal timing of the benchmark generator. Online Recovery SR falls
-for all methods under phase offsets, return delays, destination shifts, and
-their combination, but \evolvingworldnav{} achieves higher recovery than Last Seen and
-PredictiveGraphs in every condition. The duration CDF further shows that the
-generated transition durations track the broad temporal scale of held-out real
-traces without exactly reproducing them. This diagnostic supports robustness to
-moderate behavior shift and temporal grounding beyond a single generator
-setting; it is not presented as evidence of unrestricted out-of-distribution
-generalization.
 
 \section{Real-World Evaluation}
 \label{app:real-world-eval}
