@@ -25,38 +25,19 @@
 \setlength{\intextsep}{2pt}
 \setlength{\abovecaptionskip}{4pt}
 \setlength{\belowcaptionskip}{2pt}
-% Preserve the ICLR heading hierarchy while avoiding a full blank line between
-% compact experimental paragraphs and run-in paragraph headings.
-\setlength{\parskip}{0.2pc}
-\makeatletter
-\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
-  {0.8ex plus 0.25ex minus 0.15ex}{-1em}{\normalfont\normalsize\bfseries}}
-\makeatother
 % Keep tables compact while preserving a small, consistent gap before the
 % following text.  The padding lives inside the float, so it follows the table
 % even when LaTeX moves the float to the top of another page.
 \AtEndEnvironment{table}{\vspace{3pt}}
 \AtEndEnvironment{table*}{\vspace{3pt}}
 
-% Submission mode: keep \iclrfinalcopy commented to preserve anonymity and
-% line numbers. Do not modify iclr2027_conference.sty.
-% \iclrfinalcopy
+\iclrfinalcopy
 
 \newcommand{\pfdnav}{\textsc{P4D-Nav}}
 \newcommand{\evolvingworldbench}{\textsc{EvoWorld-Bench}}
 \newcommand{\evolvingworldnav}{\textsc{EvolvingNav}}
 \newcommand{\na}{--}
 \newcommand{\paperreported}[1]{#1\textsuperscript{\scriptsize PR}}
-\definecolor{rebuttalblue}{RGB}{0,71,171}
-\DeclareRobustCommand{\revised}[1]{\textcolor{rebuttalblue}{#1}}
-\pdfstringdefDisableCommands{\def\revised#1{#1}}
-\newcommand{\revisedcaption}[2]{%
-  \begingroup
-  \color{rebuttalblue}%
-  \caption{#1}%
-  \label{#2}%
-  \endgroup
-}
 \definecolor{tblheader}{RGB}{233,238,245}
 \definecolor{tblours}{RGB}{238,240,242}
 \definecolor{tblreported}{RGB}{244,246,250}
@@ -77,11 +58,18 @@
   \endgroup
 }
 
-\title{Beyond the Remembered World: Predictive 4D Belief for Persistent Navigation in Evolving Worlds}
+\title{Beyond the Remembered World:\\
+Predictive 4D Belief for\\
+Persistent Navigation in Evolving Worlds}
 
-% ICLR 2027 is double blind. Author identities must not appear in either the
-% paper or supplementary material until the camera-ready stage.
-\author{Anonymous authors}
+\author{%
+  Mingjian Gao$^{1}$, Haoyang Huang$^{2,*}$, Zhaocheng Li$^{1,*}$,
+  Wenqiao Zhang$^{1,\ddagger}$, Yingjie NIU$^{3,4,\dagger}$,\\
+  \textbf{Hao Zhou$^{1}$, Chao Li$^{3}$, Juncheng Li$^{1}$, Siliang Tang$^{1}$, Yueting Zhuang$^{1}$}\\[3pt]
+  $^{1}$Zhejiang University \quad $^{2}$University of California, San Diego\\
+  $^{3}$Deeprobotics \quad $^{4}$Chinese University of Hong Kong\\[2pt]
+  $^{*}$Equal contribution, $^{\ddagger}$Corresponding authors, $^{\dagger}$Project lead%
+}
 
 \begin{document}
 \maketitle
@@ -114,10 +102,11 @@ Paired experiments show the clearest gains under learnable temporal patterns, wh
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/overview.pdf}
-    \caption{Overview of \evolvingworldnav{} for predictive embodied reasoning and action in evolving worlds.}
+    \caption{Overview of \evolvingworldnav{} for predictive embodied reasoning and action in \mbox{evolving worlds.}}
     \label{fig:evolvingworldnav_overview}
 \end{figure}
 
+\clearpage
 \input{sections/introduction}
 \input{sections/related_work}
 \input{sections/method}
